@@ -5,36 +5,195 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Academics | AskRB</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; color: #26334a; line-height: 1.6; }
-    header, footer { background: #3157d5; color: white; padding: 22px 8%; }
-    .header-content { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    header h1 { font-size: 30px; }
-    header p, footer { font-size: 13px; }
-    nav { display: flex; flex-wrap: wrap; gap: 22px; }
-    nav a { color: white; text-decoration: none; font-size: 14px; font-weight: 600; }
-    nav a:hover { text-decoration: underline; }
-    main { max-width: 900px; margin: auto; padding: 75px 20px; text-align: center; }
-    .icon { font-size: 48px; }
-    h2 { color: #3157a5; font-size: 36px; margin: 12px 0; }
-    .notice { background: #fff4d6; color: #76551d; border-radius: 12px; padding: 18px; margin: 30px auto; max-width: 580px; }
-    .back { display: inline-block; background: #3157d5; color: white; text-decoration: none; padding: 12px 20px; border-radius: 9px; }
-    footer { text-align: center; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #26334a;
+      line-height: 1.6;
+      background: #ffffff;
+    }
+
+    header, footer {
+      background: #3157d5;
+      color: white;
+      padding: 22px 8%;
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    header h1 {
+      font-size: 30px;
+    }
+
+    header p, footer {
+      font-size: 13px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 55px 20px;
+    }
+
+    .page-intro {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .icon {
+      font-size: 48px;
+    }
+
+    h2 {
+      color: #3157a5;
+      font-size: 36px;
+      margin: 12px 0;
+    }
+
+    .notice {
+      background: #fff4d6;
+      color: #76551d;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 25px auto;
+      max-width: 700px;
+      text-align: center;
+    }
+
+    .category-section {
+      margin: 35px 0;
+    }
+
+    .category-title {
+      color: #3157a5;
+      font-size: 23px;
+      margin-bottom: 14px;
+    }
+
+    .question {
+      background: #f6f8ff;
+      border: 1px solid #e1e7fa;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .question summary {
+      cursor: pointer;
+      padding: 16px 18px;
+      font-weight: 600;
+      list-style-position: inside;
+    }
+
+    .question summary:hover {
+      background: #edf1ff;
+    }
+
+    .answer {
+      padding: 0 18px 18px;
+      color: #46536b;
+    }
+
+    .status {
+      display: inline-block;
+      background: #fff0cc;
+      color: #76551d;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+
+    .source {
+      font-size: 13px;
+      color: #667085;
+      margin-top: 10px;
+    }
+
+    .back {
+      display: inline-block;
+      background: #3157d5;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 9px;
+      margin-top: 25px;
+    }
+
+    .back:hover {
+      background: #2445b5;
+    }
+
+    #loading-message {
+      text-align: center;
+      padding: 25px;
+      color: #667085;
+    }
+
+    footer {
+      text-align: center;
+    }
+
     @media (max-width: 600px) {
-      .header-content { flex-direction: column; text-align: center; }
-      nav { justify-content: center; gap: 14px; }
-      h2 { font-size: 29px; }
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      h2 {
+        font-size: 29px;
+      }
     }
   </style>
 </head>
+
 <body>
+
   <header>
     <div class="header-content">
       <div>
         <h1>AskRB</h1>
         <p>Your school. Your community. Your information.</p>
       </div>
+
       <nav>
         <a href="index.html">Home</a>
         <a href="index.html#categories">Browse Q&amp;A</a>
@@ -45,15 +204,128 @@
   </header>
 
   <main>
-    <div class="icon">📚</div>
-    <h2>Academics</h2>
-    <p>Explore academic information and resources at RBHS.</p>
-    <div class="notice">
-      ✨ We're still updating this section! Academic information will be added as it is gathered and verified.
+
+    <div class="page-intro">
+      <div class="icon">📚</div>
+      <h2>Academics</h2>
+      <p>Explore academic questions and information at RBHS.</p>
     </div>
-    <a class="back" href="index.html#categories">← Back to categories</a>
+
+    <div class="notice">
+      ✨ These are demonstration entries. Information is still being
+      gathered and verified. Please confirm school policies with RBHS staff.
+    </div>
+
+    <div id="question-list">
+      <p id="loading-message">Loading academic questions...</p>
+    </div>
+
+    <a class="back" href="index.html#categories">
+      ← Back to categories
+    </a>
+
   </main>
 
-  <footer>AskRB | Built by students, for students.</footer>
+  <footer>
+    AskRB | Built by students, for students.
+  </footer>
+
+  <script>
+    async function loadQuestions() {
+      const questionList = document.getElementById("question-list");
+
+      try {
+        const response = await fetch("academics-data.json");
+
+        if (!response.ok) {
+          throw new Error("Could not load the question file.");
+        }
+
+        const questions = await response.json();
+
+        questionList.innerHTML = "";
+
+        const categories = [
+          "Grades & GPA",
+          "Classes & Course Selection",
+          "Studying & Academic Performance",
+          "Academic Policies & Opportunities"
+        ];
+
+        categories.forEach(category => {
+          const categoryQuestions = questions.filter(
+            item => item.category === category
+          );
+
+          if (categoryQuestions.length === 0) {
+            return;
+          }
+
+          const section = document.createElement("section");
+          section.className = "category-section";
+
+          const heading = document.createElement("h3");
+          heading.className = "category-title";
+          heading.textContent = category;
+
+          section.appendChild(heading);
+
+          categoryQuestions.forEach(item => {
+            const details = document.createElement("details");
+            details.className = "question";
+
+            const summary = document.createElement("summary");
+            summary.textContent = item.question;
+
+            const answer = document.createElement("div");
+            answer.className = "answer";
+
+            const answerText = document.createElement("p");
+            answerText.textContent = item.answer;
+
+            const status = document.createElement("span");
+            status.className = "status";
+            status.textContent = item.status || "Demo — Not Verified";
+
+            const source = document.createElement("p");
+            source.className = "source";
+            source.textContent = "Source / verification: " +
+              (item.source || "Not yet provided.");
+
+            answer.appendChild(answerText);
+            answer.appendChild(status);
+            answer.appendChild(source);
+
+            details.appendChild(summary);
+            details.appendChild(answer);
+
+            section.appendChild(details);
+          });
+
+          questionList.appendChild(section);
+        });
+
+        if (questionList.innerHTML.trim() === "") {
+          questionList.textContent =
+            "No academic questions have been added yet.";
+        }
+
+      } catch (error) {
+        questionList.innerHTML = "";
+
+        const message = document.createElement("p");
+        message.id = "loading-message";
+        message.textContent =
+          "We couldn't load the academic questions. Please check the data file and try again.";
+
+        questionList.appendChild(message);
+
+        console.error(error);
+      }
+    }
+
+    loadQuestions();
+  </script>
+
 </body>
 </html>
