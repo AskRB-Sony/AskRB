@@ -87,6 +87,18 @@
       border-color: #3157d5;
     }
 
+    /* Updating notice */
+    .update-notice {
+      margin: 18px auto 0;
+      max-width: 580px;
+      padding: 13px 18px;
+      background: #fff4d6;
+      color: #76551d;
+      border-radius: 10px;
+      font-size: 14px;
+      text-align: center;
+    }
+
     .container {
       max-width: 1050px;
       margin: auto;
@@ -162,8 +174,11 @@
     .no-results {
       display: none;
       text-align: center;
-      color: #778399;
-      padding: 25px;
+      color: #76551d;
+      background: #fff4d6;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
     }
 
     .about {
@@ -241,6 +256,13 @@
       placeholder="Search categories..."
       aria-label="Search categories"
     >
+
+    <p class="update-notice">
+      ✨ We're still updating AskRB!
+      We're working on adding and verifying information.
+      Some sections may not have content available just yet.
+      Check back soon!
+    </p>
   </section>
 
   <main class="container" id="categories">
@@ -279,7 +301,9 @@
     </div>
 
     <p class="no-results" id="noResults">
-      No matching categories found. Try another search!
+      ✨ We're still updating AskRB!
+      We haven't added information matching your search yet.
+      Please check back soon!
     </p>
 
   </main>
