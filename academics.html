@@ -7,6 +7,20 @@
   <title>Academics | AskRB</title>
 
   <style>
+    :root {
+      --blue: #3157d5;
+      --navy: #26334a;
+      --coral: #f28c9b;
+      --coral-dark: #c94f69;
+      --green: #a9dcc5;
+      --green-dark: #39785c;
+      --yellow: #f6d98b;
+      --yellow-dark: #98701f;
+      --lavender: #c7b6ed;
+      --lavender-dark: #7657ad;
+      --background: #f8f9fd;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -15,19 +29,19 @@
 
     body {
       font-family: Arial, sans-serif;
-      color: #26334a;
+      color: var(--navy);
+      background: var(--background);
       line-height: 1.6;
-      background: #ffffff;
     }
 
     header, footer {
-      background: #3157d5;
+      background: var(--blue);
       color: white;
-      padding: 22px 8%;
+      padding: 20px 6%;
     }
 
     .header-content {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: auto;
       display: flex;
       justify-content: space-between;
@@ -37,7 +51,7 @@
     }
 
     header h1 {
-      font-size: 30px;
+      font-size: 29px;
     }
 
     header p, footer {
@@ -61,125 +75,349 @@
       text-decoration: underline;
     }
 
-    main {
-      max-width: 900px;
-      margin: auto;
-      padding: 55px 20px;
+    /* BACK TO CATEGORIES BUTTON */
+
+    .top-back {
+      max-width: 1250px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: flex-end;
     }
 
-    .page-intro {
-      text-align: center;
-      margin-bottom: 30px;
+    .top-back a {
+      color: var(--blue);
+      background: #eef1ff;
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.2s ease;
     }
 
-    .icon {
-      font-size: 48px;
+    .top-back a:hover {
+      background: #dfe5ff;
     }
 
-    h2 {
-      color: #3157a5;
-      font-size: 36px;
-      margin: 12px 0;
+    /* MAIN PAGE LAYOUT */
+
+    .layout {
+      display: flex;
+      max-width: 1250px;
+      margin: 25px auto 35px;
+      padding: 0 20px;
+      gap: 25px;
+      align-items: flex-start;
     }
 
-    .notice {
-      background: #fff4d6;
-      color: #76551d;
+    /* SIDEBAR */
+
+    .sidebar {
+      width: 76px;
+      flex-shrink: 0;
+      background: white;
+      border: 1px solid #e7e9f2;
+      border-radius: 16px;
+      padding: 12px;
+      position: sticky;
+      top: 20px;
+      transition: width 0.25s ease;
+      overflow: hidden;
+    }
+
+    .sidebar.expanded {
+      width: 260px;
+    }
+
+    .sidebar-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .sidebar-heading span {
+      display: none;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sidebar.expanded .sidebar-heading span {
+      display: block;
+    }
+
+    .sidebar-toggle {
+      border: none;
+      background: #eef1ff;
+      color: var(--blue);
+      width: 48px;
+      min-width: 48px;
+      height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 19px;
+    }
+
+    .sidebar-toggle:hover {
+      background: #dfe5ff;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 11px;
+      cursor: pointer;
+      text-align: left;
+      margin: 5px 0;
+    }
+
+    .sidebar-item:hover {
+      background: #f3f4fa;
+    }
+
+    .sidebar-item.active {
+      background: #eef1ff;
+    }
+
+    .sidebar-emoji {
+      width: 42px;
+      min-width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      font-size: 22px;
+    }
+
+    .sidebar-label {
+      display: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: normal;
+    }
+
+    .sidebar.expanded .sidebar-label {
+      display: block;
+    }
+
+    .coral-bg { background: #ffe5e9; }
+    .green-bg { background: #e2f4eb; }
+    .yellow-bg { background: #fff3d4; }
+    .lavender-bg { background: #eee8fb; }
+
+    /* MAIN CONTENT */
+
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .page-heading {
+      margin-bottom: 24px;
+    }
+
+    .page-heading h2 {
+      font-size: 34px;
+      color: var(--blue);
+      margin-bottom: 5px;
+    }
+
+    .page-heading p {
+      color: #667085;
+    }
+
+    /* SEARCH */
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 1px solid #e1e5ef;
       border-radius: 12px;
-      padding: 16px;
-      margin: 25px auto;
-      max-width: 700px;
-      text-align: center;
+      padding: 13px 16px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 8px rgba(38, 51, 74, 0.04);
     }
 
-    .category-section {
-      margin: 35px 0;
+    .search-box span {
+      font-size: 20px;
     }
 
-    .category-title {
-      color: #3157a5;
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 15px;
+      color: var(--navy);
+      background: transparent;
+    }
+
+    /* CATEGORY INTRO */
+
+    .category-header {
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 22px;
+      border-left: 6px solid var(--category-dark);
+      background: var(--category-light);
+    }
+
+    .category-header h3 {
       font-size: 23px;
-      margin-bottom: 14px;
+      color: var(--category-dark);
+      margin-bottom: 5px;
     }
+
+    .category-header p {
+      font-size: 14px;
+      color: #46536b;
+    }
+
+    .question-count {
+      font-size: 13px;
+      color: #667085;
+      margin-bottom: 12px;
+    }
+
+    /* QUESTION CARDS */
 
     .question {
-      background: #f6f8ff;
-      border: 1px solid #e1e7fa;
-      border-radius: 10px;
+      background: white;
+      border: 1px solid #e7e9f2;
+      border-left: 4px solid var(--category-color);
+      border-radius: 11px;
       margin-bottom: 12px;
       overflow: hidden;
+      box-shadow: 0 2px 7px rgba(38, 51, 74, 0.035);
     }
 
     .question summary {
       cursor: pointer;
-      padding: 16px 18px;
+      padding: 17px;
       font-weight: 600;
       list-style-position: inside;
+      color: var(--navy);
     }
 
     .question summary:hover {
-      background: #edf1ff;
+      background: var(--category-light);
+    }
+
+    .question summary mark {
+      background: var(--category-light);
+      color: var(--category-dark);
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-weight: 700;
     }
 
     .answer {
       padding: 0 18px 18px;
       color: #46536b;
+      font-size: 14px;
     }
 
     .status {
       display: inline-block;
       background: #fff0cc;
       color: #76551d;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 20px;
       font-size: 12px;
-      font-weight: 600;
-      margin: 10px 0;
+      font-weight: 700;
+      margin: 12px 0;
     }
 
     .source {
-      font-size: 13px;
+      font-size: 12px;
       color: #667085;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
-    .back {
-      display: inline-block;
-      background: #3157d5;
-      color: white;
-      text-decoration: none;
-      padding: 12px 20px;
-      border-radius: 9px;
-      margin-top: 25px;
-    }
-
-    .back:hover {
-      background: #2445b5;
-    }
-
-    #loading-message {
-      text-align: center;
+    .empty-message {
+      background: white;
+      border-radius: 12px;
       padding: 25px;
+      text-align: center;
       color: #667085;
+    }
+
+    .notice {
+      background: #fff4d6;
+      color: #76551d;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 13px;
+      margin-top: 30px;
     }
 
     footer {
       text-align: center;
+      margin-top: 20px;
     }
 
-    @media (max-width: 600px) {
-      .header-content {
-        flex-direction: column;
-        text-align: center;
+    /* MOBILE */
+
+    @media (max-width: 650px) {
+      .layout {
+        padding: 0 12px;
+        gap: 10px;
+      }
+
+      .sidebar {
+        width: 60px;
+        padding: 7px;
+      }
+
+      .sidebar.expanded {
+        width: 190px;
+      }
+
+      .sidebar-emoji {
+        width: 38px;
+        min-width: 38px;
+        height: 38px;
+      }
+
+      .sidebar-item {
+        gap: 7px;
+        padding: 7px 3px;
+      }
+
+      .sidebar-label {
+        font-size: 12px;
+      }
+
+      .page-heading h2 {
+        font-size: 27px;
+      }
+
+      .category-header h3 {
+        font-size: 19px;
+      }
+
+      .question summary {
+        font-size: 14px;
       }
 
       nav {
         justify-content: center;
-        gap: 14px;
+        gap: 13px;
       }
 
-      h2 {
-        font-size: 29px;
+      .header-content {
+        flex-direction: column;
+        text-align: center;
       }
     }
   </style>
@@ -203,128 +441,421 @@
     </div>
   </header>
 
-  <main>
+  <!-- BACK TO CATEGORIES -->
 
-    <div class="page-intro">
-      <div class="icon">📚</div>
-      <h2>Academics</h2>
-      <p>Explore academic questions and information at RBHS.</p>
-    </div>
+  <div class="top-back">
+    <a href="index.html#categories">← Back to Categories</a>
+  </div>
 
-    <div class="notice">
-      ✨ These are demonstration entries. Information is still being
-      gathered and verified. Please confirm school policies with RBHS staff.
-    </div>
+  <div class="layout">
 
-    <div id="question-list">
-      <p id="loading-message">Loading academic questions...</p>
-    </div>
+    <!-- SIDEBAR -->
 
-    <a class="back" href="index.html#categories">
-      ← Back to categories
-    </a>
+    <aside class="sidebar" id="sidebar">
 
-  </main>
+      <div class="sidebar-heading">
+        <span>Academic Topics</span>
+        <button class="sidebar-toggle" id="sidebar-toggle"
+          aria-label="Expand or collapse sidebar"
+          aria-expanded="false">☰</button>
+      </div>
+
+      <button class="sidebar-item active" data-category="Grades & GPA">
+        <span class="sidebar-emoji coral-bg">📊</span>
+        <span class="sidebar-label">Grades &amp; GPA</span>
+      </button>
+
+      <button class="sidebar-item" data-category="Classes & Course Selection">
+        <span class="sidebar-emoji green-bg">📚</span>
+        <span class="sidebar-label">Classes &amp; Course Selection</span>
+      </button>
+
+      <button class="sidebar-item" data-category="Studying & Academic Performance">
+        <span class="sidebar-emoji yellow-bg">✏️</span>
+        <span class="sidebar-label">Studying &amp; Academic Performance</span>
+      </button>
+
+      <button class="sidebar-item" data-category="Academic Policies & Opportunities">
+        <span class="sidebar-emoji lavender-bg">🎓</span>
+        <span class="sidebar-label">Academic Policies &amp; Opportunities</span>
+      </button>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="content">
+
+      <div class="page-heading">
+        <h2>Academics 📚</h2>
+        <p>Your guide to academic questions, classes, and school information.</p>
+      </div>
+
+      <div class="search-box">
+        <span>🔎</span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search academic questions..."
+          aria-label="Search academic questions">
+      </div>
+
+      <div id="question-list">
+        <p class="empty-message">Loading academic questions...</p>
+      </div>
+
+      <div class="notice">
+        ✨ These are demonstration entries. Information is still being
+        gathered and verified. Please confirm school policies with RBHS staff.
+      </div>
+
+    </main>
+  </div>
 
   <footer>
     AskRB | Built by students, for students.
   </footer>
 
   <script>
+
+    const categoryInfo = {
+      "Grades & GPA": {
+        emoji: "📊",
+        color: "#f28c9b",
+        dark: "#c94f69",
+        light: "#fff0f2",
+        description:
+          "Understand grades, GPA calculations, and academic performance.",
+        keywords: [
+          "calculate my GPA",
+          "weighted and unweighted GPA",
+          "weighted GPA",
+          "unweighted GPA",
+          "raise my GPA",
+          "freshman year",
+          "bad semester",
+          "AP classes",
+          "grade"
+        ]
+      },
+
+      "Classes & Course Selection": {
+        emoji: "📚",
+        color: "#a9dcc5",
+        dark: "#39785c",
+        light: "#eaf7f0",
+        description:
+          "Explore different classes, course levels, and choosing your schedule.",
+        keywords: [
+          "Honors",
+          "regular classes",
+          "AP classes",
+          "prerequisites",
+          "course selection",
+          "summer",
+          "drop an AP",
+          "outside of my high school"
+        ]
+      },
+
+      "Studying & Academic Performance": {
+        emoji: "✏️",
+        color: "#f6d98b",
+        dark: "#98701f",
+        light: "#fff7e2",
+        description:
+          "Find ideas for studying, preparing for tests, and managing schoolwork.",
+        keywords: [
+          "study habits",
+          "memorization",
+          "final exams",
+          "multiple AP classes",
+          "test preparation",
+          "difficult",
+          "poorly on tests",
+          "time"
+        ]
+      },
+
+      "Academic Policies & Opportunities": {
+        emoji: "🎓",
+        color: "#c7b6ed",
+        dark: "#7657ad",
+        light: "#f2edfc",
+        description:
+          "Learn about academic policies, graduation, and additional learning opportunities.",
+        keywords: [
+          "fail a class",
+          "retake a class",
+          "summer school",
+          "dual-enrollment",
+          "dual enrollment",
+          "college courses",
+          "graduation requirements"
+        ]
+      }
+    };
+
+    let allQuestions = [];
+    let selectedCategory = "Grades & GPA";
+
+    const questionList = document.getElementById("question-list");
+    const searchInput = document.getElementById("search-input");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarToggle = document.getElementById("sidebar-toggle");
+
+    // EXPAND OR COLLAPSE SIDEBAR
+
+    sidebarToggle.addEventListener("click", () => {
+      const expanded = sidebar.classList.toggle("expanded");
+
+      sidebarToggle.setAttribute("aria-expanded", expanded);
+      sidebarToggle.textContent = expanded ? "✕" : "☰";
+    });
+
+    // CATEGORY SELECTION
+
+    document.querySelectorAll(".sidebar-item").forEach(button => {
+      button.addEventListener("click", () => {
+
+        selectedCategory = button.dataset.category;
+
+        document.querySelectorAll(".sidebar-item").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        searchInput.value = "";
+
+        renderQuestions();
+      });
+    });
+
+    // HIGHLIGHT IMPORTANT KEYWORDS
+
+    function addHighlightedText(element, text, keywords, dark, light) {
+
+      const matches = keywords
+        .filter(word => word && text.toLowerCase().includes(word.toLowerCase()))
+        .sort((a, b) => b.length - a.length);
+
+      let position = 0;
+
+      while (position < text.length) {
+
+        const remaining = text.slice(position).toLowerCase();
+
+        let nextMatch = null;
+        let nextIndex = -1;
+
+        matches.forEach(word => {
+          const index = remaining.indexOf(word.toLowerCase());
+
+          if (index !== -1 && (nextIndex === -1 || index < nextIndex)) {
+            nextIndex = index;
+            nextMatch = word;
+          }
+        });
+
+        if (nextIndex === -1) {
+          element.appendChild(
+            document.createTextNode(text.slice(position))
+          );
+          break;
+        }
+
+        if (nextIndex > 0) {
+          element.appendChild(
+            document.createTextNode(
+              text.slice(position, position + nextIndex)
+            )
+          );
+        }
+
+        const mark = document.createElement("mark");
+
+        mark.textContent = text.slice(
+          position + nextIndex,
+          position + nextIndex + nextMatch.length
+        );
+
+        mark.style.color = dark;
+        mark.style.backgroundColor = light;
+
+        element.appendChild(mark);
+
+        position += nextIndex + nextMatch.length;
+      }
+    }
+
+    // DISPLAY QUESTIONS
+
+    function renderQuestions() {
+
+      questionList.innerHTML = "";
+
+      const searchTerm = searchInput.value.trim().toLowerCase();
+
+      let visibleQuestions;
+
+      if (searchTerm) {
+        visibleQuestions = allQuestions.filter(item =>
+          item.question.toLowerCase().includes(searchTerm) ||
+          item.answer.toLowerCase().includes(searchTerm)
+        );
+      } else {
+        visibleQuestions = allQuestions.filter(
+          item => item.category === selectedCategory
+        );
+      }
+
+      const categoriesToShow = searchTerm
+        ? Object.keys(categoryInfo)
+        : [selectedCategory];
+
+      let displayedCount = 0;
+
+      categoriesToShow.forEach(category => {
+
+        const info = categoryInfo[category];
+
+        const categoryQuestions = visibleQuestions.filter(
+          item => item.category === category
+        );
+
+        if (categoryQuestions.length === 0) {
+          return;
+        }
+
+        displayedCount += categoryQuestions.length;
+
+        const section = document.createElement("section");
+
+        section.style.setProperty("--category-color", info.color);
+        section.style.setProperty("--category-dark", info.dark);
+        section.style.setProperty("--category-light", info.light);
+
+        const heading = document.createElement("div");
+        heading.className = "category-header";
+
+        const title = document.createElement("h3");
+        title.textContent = info.emoji + " " + category;
+
+        const description = document.createElement("p");
+        description.textContent = info.description;
+
+        heading.appendChild(title);
+        heading.appendChild(description);
+
+        const count = document.createElement("p");
+        count.className = "question-count";
+        count.textContent =
+          categoryQuestions.length + " question(s)";
+
+        section.appendChild(heading);
+        section.appendChild(count);
+
+        categoryQuestions.forEach(item => {
+
+          const details = document.createElement("details");
+          details.className = "question";
+
+          const summary = document.createElement("summary");
+
+          addHighlightedText(
+            summary,
+            item.question,
+            info.keywords,
+            info.dark,
+            info.light
+          );
+
+          const answer = document.createElement("div");
+          answer.className = "answer";
+
+          const answerText = document.createElement("p");
+          answerText.textContent = item.answer;
+
+          const status = document.createElement("span");
+          status.className = "status";
+          status.textContent =
+            item.status || "Demo — Not Verified";
+
+          const source = document.createElement("p");
+          source.className = "source";
+          source.textContent =
+            "Source / verification: " +
+            (item.source || "Not yet provided.");
+
+          answer.appendChild(answerText);
+          answer.appendChild(status);
+          answer.appendChild(source);
+
+          details.appendChild(summary);
+          details.appendChild(answer);
+
+          section.appendChild(details);
+        });
+
+        questionList.appendChild(section);
+      });
+
+      if (displayedCount === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-message";
+
+        empty.textContent = searchTerm
+          ? "No matching questions found. We're still updating this section!"
+          : "No questions have been added to this category yet.";
+
+        questionList.appendChild(empty);
+      }
+    }
+
+    // LIVE SEARCH
+
+    searchInput.addEventListener("input", renderQuestions);
+
+    // LOAD JSON DATA
+
     async function loadQuestions() {
-      const questionList = document.getElementById("question-list");
 
       try {
+
         const response = await fetch("academics-data.json");
 
         if (!response.ok) {
-          throw new Error("Could not load the question file.");
+          throw new Error("Could not load the academic data.");
         }
 
-        const questions = await response.json();
+        const data = await response.json();
 
-        questionList.innerHTML = "";
-
-        const categories = [
-          "Grades & GPA",
-          "Classes & Course Selection",
-          "Studying & Academic Performance",
-          "Academic Policies & Opportunities"
-        ];
-
-        categories.forEach(category => {
-          const categoryQuestions = questions.filter(
-            item => item.category === category
-          );
-
-          if (categoryQuestions.length === 0) {
-            return;
-          }
-
-          const section = document.createElement("section");
-          section.className = "category-section";
-
-          const heading = document.createElement("h3");
-          heading.className = "category-title";
-          heading.textContent = category;
-
-          section.appendChild(heading);
-
-          categoryQuestions.forEach(item => {
-            const details = document.createElement("details");
-            details.className = "question";
-
-            const summary = document.createElement("summary");
-            summary.textContent = item.question;
-
-            const answer = document.createElement("div");
-            answer.className = "answer";
-
-            const answerText = document.createElement("p");
-            answerText.textContent = item.answer;
-
-            const status = document.createElement("span");
-            status.className = "status";
-            status.textContent = item.status || "Demo — Not Verified";
-
-            const source = document.createElement("p");
-            source.className = "source";
-            source.textContent = "Source / verification: " +
-              (item.source || "Not yet provided.");
-
-            answer.appendChild(answerText);
-            answer.appendChild(status);
-            answer.appendChild(source);
-
-            details.appendChild(summary);
-            details.appendChild(answer);
-
-            section.appendChild(details);
-          });
-
-          questionList.appendChild(section);
-        });
-
-        if (questionList.innerHTML.trim() === "") {
-          questionList.textContent =
-            "No academic questions have been added yet.";
+        if (!Array.isArray(data)) {
+          throw new Error("The academic data must be a JSON array.");
         }
+
+        allQuestions = data;
+
+        renderQuestions();
 
       } catch (error) {
+
         questionList.innerHTML = "";
 
-        const message = document.createElement("p");
-        message.id = "loading-message";
+        const message = document.createElement("div");
+        message.className = "empty-message";
         message.textContent =
           "We couldn't load the academic questions. Please check the data file and try again.";
 
         questionList.appendChild(message);
 
-        console.error(error);
+        console.error("AskRB data loading error:", error);
       }
     }
 
     loadQuestions();
+
   </script>
 
 </body>
