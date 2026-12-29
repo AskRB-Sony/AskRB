@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AskRB | Student Knowledge Hub</title>
+  <title>AskRB | Your School, Your Community</title>
 
   <style>
     * {
@@ -15,32 +15,39 @@
 
     body {
       font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #202b3c;
+      background: #ffffff;
+      color: #26334a;
       line-height: 1.6;
     }
 
     header {
-      background: #172d46;
+      background: #3157d5;
       color: white;
-      padding: 28px 8%;
+      padding: 22px 8%;
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     header h1 {
-      font-size: 32px;
-      letter-spacing: 1px;
+      font-size: 30px;
     }
 
     header p {
-      color: #cbd8e6;
-      margin-top: 5px;
+      font-size: 13px;
+      opacity: 0.9;
     }
 
     nav {
-      margin-top: 18px;
       display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
+      gap: 22px;
     }
 
     nav a {
@@ -51,146 +58,156 @@
 
     .hero {
       text-align: center;
-      padding: 65px 20px 40px;
+      padding: 75px 20px 55px;
+      background: #f6f8ff;
     }
 
     .hero h2 {
-      font-size: 36px;
+      font-size: 38px;
       margin-bottom: 10px;
+      color: #263b82;
     }
 
     .hero p {
-      color: #65748a;
-      margin-bottom: 25px;
+      color: #68758c;
+      margin-bottom: 28px;
     }
 
-    .search {
+    .search-box {
       width: 90%;
-      max-width: 600px;
-      padding: 15px;
-      border: 1px solid #d5dce5;
-      border-radius: 9px;
+      max-width: 580px;
+      padding: 16px 20px;
+      border: 2px solid #dce4fa;
+      border-radius: 12px;
       font-size: 16px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: #3157d5;
     }
 
     .container {
       max-width: 1050px;
       margin: auto;
-      padding: 20px;
+      padding: 50px 20px;
     }
 
-    .categories {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 20px 0 30px;
+    .section-heading {
+      text-align: center;
+      margin-bottom: 30px;
     }
 
-    .category {
-      border: none;
-      background: white;
-      padding: 10px 18px;
-      border-radius: 20px;
-      cursor: pointer;
-      color: #34445a;
+    .section-heading h2 {
+      font-size: 27px;
+      color: #263b82;
     }
 
-    .category.active,
-    .category:hover {
-      background: #172d46;
-      color: white;
-    }
-
-    .questions {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .question-card {
-      background: white;
-      padding: 23px;
-      border-radius: 12px;
-      border: 1px solid #e6eaf0;
-    }
-
-    .question-card h3 {
-      margin-bottom: 10px;
-      font-size: 18px;
-    }
-
-    .question-card p {
-      color: #65748a;
+    .section-heading p {
+      color: #778399;
       font-size: 14px;
     }
 
-    .tag {
-      display: inline-block;
-      color: #315c91;
-      background: #e9f1fa;
-      padding: 4px 10px;
-      border-radius: 15px;
-      font-size: 12px;
-      margin-bottom: 12px;
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
     }
 
-    .answer {
-      margin-top: 15px;
-      padding-top: 12px;
-      border-top: 1px solid #edf0f4;
+    .category-card {
+      padding: 28px;
+      border-radius: 16px;
+      min-height: 165px;
+      transition: transform 0.2s;
     }
 
-    .submit-section {
-      background: white;
-      margin: 60px auto;
-      padding: 30px;
-      border-radius: 12px;
-      max-width: 650px;
+    .category-card:hover {
+      transform: translateY(-4px);
     }
 
-    .submit-section h2 {
+    .category-card h3 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .category-card p {
+      font-size: 14px;
+    }
+
+    .academics {
+      background: #dce7ff;
+      color: #3157a5;
+    }
+
+    .athletics {
+      background: #ffe8a8;
+      color: #805a13;
+    }
+
+    .clubs {
+      background: #cff5e9;
+      color: #16775e;
+    }
+
+    .freshman {
+      background: #e9dfff;
+      color: #7650ad;
+    }
+
+    .category-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      color: #778399;
+      padding: 25px;
+    }
+
+    .about {
+      background: #f6f8ff;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    .about h2 {
+      color: #263b82;
       margin-bottom: 10px;
     }
 
-    .submit-section p {
-      color: #65748a;
-      margin-bottom: 20px;
-    }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 13px;
-      margin-bottom: 15px;
-      border: 1px solid #d5dce5;
-      border-radius: 7px;
-      font: inherit;
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    button.submit {
-      background: #172d46;
-      color: white;
-      border: none;
-      padding: 13px 23px;
-      border-radius: 7px;
-      cursor: pointer;
+    .about p {
+      max-width: 650px;
+      margin: auto;
+      color: #68758c;
     }
 
     footer {
+      background: #3157d5;
+      color: white;
       text-align: center;
-      background: #172d46;
-      color: #cbd8e6;
-      padding: 25px;
+      padding: 22px;
       font-size: 13px;
     }
 
     @media (max-width: 600px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
       .hero h2 {
-        font-size: 27px;
+        font-size: 28px;
+      }
+
+      .categories {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -199,165 +216,108 @@
 <body>
 
   <header>
-    <h1>AskRB</h1>
-    <p>Student knowledge. Shared experiences. Better answers.</p>
+    <div class="header-content">
+      <div>
+        <h1>AskRB</h1>
+        <p>Your school. Your community. Your information.</p>
+      </div>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#questions">Browse Q&A</a>
-      <a href="#submit">Submit a Question</a>
-      <a href="#about">About</a>
-    </nav>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
   </header>
 
   <section class="hero" id="home">
-    <h2>Find answers. Share experiences.</h2>
-    <p>A knowledge hub built by students, for students.</p>
+    <h2>Everything RB, in one place.</h2>
+    <p>Explore your school community and find the information you're looking for.</p>
 
     <input
       type="text"
-      class="search"
+      class="search-box"
       id="search"
-      placeholder="Search questions, subjects, or topics..."
-      oninput="filterQuestions()"
+      placeholder="Search categories..."
+      aria-label="Search categories"
     >
   </section>
 
-  <main class="container" id="questions">
+  <main class="container" id="categories">
 
-    <h2>Explore the Knowledge Hub</h2>
-
-    <div class="categories">
-      <button class="category active" onclick="setCategory('All', this)">All</button>
-      <button class="category" onclick="setCategory('Academics', this)">Academics</button>
-      <button class="category" onclick="setCategory('Student Life', this)">Student Life</button>
-      <button class="category" onclick="setCategory('Clubs', this)">Clubs</button>
-      <button class="category" onclick="setCategory('Advice', this)">Advice</button>
+    <div class="section-heading">
+      <h2>Explore AskRB</h2>
+      <p>Discover what's happening in your school community.</p>
     </div>
 
-    <div class="questions" id="questionList">
+    <div class="categories" id="categoryList">
 
-      <article class="question-card" data-category="Academics">
-        <span class="tag">Academics</span>
-        <h3>How should I prepare for AP classes?</h3>
-        <p>What are some useful strategies for managing AP coursework?</p>
-        <div class="answer">
-          <strong>Student Advice</strong>
-          <p>Stay organized, review material consistently, and avoid leaving everything until the night before a test.</p>
-        </div>
+      <article class="category-card academics">
+        <div class="category-icon">📚</div>
+        <h3>Academics</h3>
+        <p>Classes, academic resources, and school information.</p>
       </article>
 
-      <article class="question-card" data-category="Student Life">
-        <span class="tag">Student Life</span>
-        <h3>How do I get involved at school?</h3>
-        <p>What opportunities are available for students?</p>
-        <div class="answer">
-          <strong>Student Advice</strong>
-          <p>Explore clubs, attend school events, and talk to students involved in activities that interest you.</p>
-        </div>
+      <article class="category-card athletics">
+        <div class="category-icon">🏆</div>
+        <h3>Athletics</h3>
+        <p>Sports teams, tryouts, and athletic opportunities.</p>
       </article>
 
-      <article class="question-card" data-category="Clubs">
-        <span class="tag">Clubs</span>
-        <h3>How do I start a school club?</h3>
-        <p>What should I know before starting a new organization?</p>
-        <div class="answer">
-          <strong>Student Advice</strong>
-          <p>Start with a clear purpose, find interested students, and check your school's club approval process.</p>
-        </div>
+      <article class="category-card clubs">
+        <div class="category-icon">🌱</div>
+        <h3>Clubs & Activities</h3>
+        <p>Student clubs, organizations, and extracurriculars.</p>
       </article>
 
-      <article class="question-card" data-category="Advice">
-        <span class="tag">Advice</span>
-        <h3>What do you wish you knew as a freshman?</h3>
-        <p>Advice from students with more high school experience.</p>
-        <div class="answer">
-          <strong>Student Advice</strong>
-          <p>Get involved, ask questions, and don't feel like you need to have everything figured out immediately.</p>
-        </div>
+      <article class="category-card freshman">
+        <div class="category-icon">🎓</div>
+        <h3>Freshman Advice</h3>
+        <p>Experiences, helpful tips, and advice from older students.</p>
       </article>
 
     </div>
+
+    <p class="no-results" id="noResults">
+      No matching categories found. Try another search!
+    </p>
+
   </main>
 
-  <section class="submit-section" id="submit">
-    <h2>Contribute to AskRB</h2>
-    <p>Have a question or useful advice? Share it with the student community.</p>
-
-    <form id="submissionForm">
-      <input type="text" placeholder="Your question" required>
-
-      <select required>
-        <option value="">Choose a category</option>
-        <option>Academics</option>
-        <option>Student Life</option>
-        <option>Clubs</option>
-        <option>Advice</option>
-      </select>
-
-      <textarea placeholder="Write your answer or suggestion..." required></textarea>
-
-      <button class="submit" type="submit">Submit for Review</button>
-    </form>
-
-    <p id="message" aria-live="polite"></p>
-  </section>
-
-  <section class="container" id="about">
+  <section class="about" id="about">
     <h2>About AskRB</h2>
     <p>
-      AskRB is a student-led knowledge platform designed
-      to make school information, experiences, and advice
-      more accessible to the student community.
+      AskRB is a student-led platform designed to make
+      school information and student experiences more
+      accessible to the Rancho Bernardo High School community.
     </p>
   </section>
 
   <footer>
-    <p>AskRB | Student Knowledge Platform</p>
-    <p>Student experiences are not official school guidance.</p>
+    <p>AskRB | Built by students, for students.</p>
   </footer>
 
   <script>
-    let selectedCategory = "All";
+    const searchBox = document.getElementById("search");
+    const cards = document.querySelectorAll(".category-card");
+    const noResults = document.getElementById("noResults");
 
-    function setCategory(category, button) {
-      selectedCategory = category;
+    searchBox.addEventListener("input", function() {
+      const searchText = this.value.toLowerCase();
+      let visibleCards = 0;
 
-      document.querySelectorAll(".category").forEach(btn => {
-        btn.classList.remove("active");
+      cards.forEach(function(card) {
+        const matches = card.innerText.toLowerCase().includes(searchText);
+
+        card.style.display = matches ? "block" : "none";
+
+        if (matches) {
+          visibleCards++;
+        }
       });
 
-      button.classList.add("active");
-      filterQuestions();
-    }
-
-    function filterQuestions() {
-      const search = document
-        .getElementById("search")
-        .value.toLowerCase();
-
-      document.querySelectorAll(".question-card").forEach(card => {
-        const matchesSearch =
-          card.innerText.toLowerCase().includes(search);
-
-        const matchesCategory =
-          selectedCategory === "All" ||
-          card.dataset.category === selectedCategory;
-
-        card.style.display =
-          matchesSearch && matchesCategory ? "block" : "none";
-      });
-    }
-
-    document.getElementById("submissionForm")
-      .addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        document.getElementById("message").textContent =
-          "Thank you! This demo form does not yet store submissions. We'll connect it to a database in a later version.";
-
-        this.reset();
-      });
+      noResults.style.display = visibleCards === 0 ? "block" : "none";
+    });
   </script>
 
 </body>
