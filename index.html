@@ -33,7 +33,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 16px;
     }
 
     header h1 {
@@ -48,12 +48,18 @@
     nav {
       display: flex;
       gap: 22px;
+      flex-wrap: wrap;
     }
 
     nav a {
       color: white;
       text-decoration: none;
       font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
     }
 
     .hero {
@@ -87,7 +93,6 @@
       border-color: #3157d5;
     }
 
-    /* Updating notice */
     .update-notice {
       margin: 18px auto 0;
       max-width: 580px;
@@ -126,15 +131,28 @@
       gap: 22px;
     }
 
+    .category-card-link {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 16px;
+    }
+
     .category-card {
       padding: 28px;
       border-radius: 16px;
       min-height: 165px;
-      transition: transform 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .category-card:hover {
+    .category-card-link:hover .category-card {
       transform: translateY(-4px);
+      box-shadow: 0 7px 18px rgba(38, 51, 74, 0.12);
+    }
+
+    .category-card-link:focus-visible {
+      outline: 3px solid #3157d5;
+      outline-offset: 4px;
     }
 
     .category-card h3 {
@@ -214,7 +232,7 @@
 
       nav {
         justify-content: center;
-        flex-wrap: wrap;
+        gap: 14px;
       }
 
       .hero h2 {
@@ -238,9 +256,10 @@
       </div>
 
       <nav>
-        <a href="#home">Home</a>
-        <a href="#categories">Categories</a>
-        <a href="#about">About</a>
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Browse Q&amp;A</a>
+        <a href="submit.html">Submit a Question</a>
+        <a href="index.html#about">About</a>
       </nav>
     </div>
   </header>
@@ -274,29 +293,37 @@
 
     <div class="categories" id="categoryList">
 
-      <article class="category-card academics">
-        <div class="category-icon">📚</div>
-        <h3>Academics</h3>
-        <p>Classes, academic resources, and school information.</p>
-      </article>
+      <a class="category-card-link" href="academics.html">
+        <article class="category-card academics">
+          <div class="category-icon">📚</div>
+          <h3>Academics</h3>
+          <p>Classes, academic resources, and school information.</p>
+        </article>
+      </a>
 
-      <article class="category-card athletics">
-        <div class="category-icon">🏆</div>
-        <h3>Athletics</h3>
-        <p>Sports teams, tryouts, and athletic opportunities.</p>
-      </article>
+      <a class="category-card-link" href="athletics.html">
+        <article class="category-card athletics">
+          <div class="category-icon">🏆</div>
+          <h3>Athletics</h3>
+          <p>Sports teams, tryouts, and athletic opportunities.</p>
+        </article>
+      </a>
 
-      <article class="category-card clubs">
-        <div class="category-icon">🌱</div>
-        <h3>Clubs & Activities</h3>
-        <p>Student clubs, organizations, and extracurriculars.</p>
-      </article>
+      <a class="category-card-link" href="clubs.html">
+        <article class="category-card clubs">
+          <div class="category-icon">🌱</div>
+          <h3>Clubs &amp; Activities</h3>
+          <p>Student clubs, organizations, and extracurriculars.</p>
+        </article>
+      </a>
 
-      <article class="category-card freshman">
-        <div class="category-icon">🎓</div>
-        <h3>Freshman Advice</h3>
-        <p>Experiences, helpful tips, and advice from older students.</p>
-      </article>
+      <a class="category-card-link" href="freshman-advice.html">
+        <article class="category-card freshman">
+          <div class="category-icon">🎓</div>
+          <h3>Freshman Advice</h3>
+          <p>Experiences, helpful tips, and advice from older students.</p>
+        </article>
+      </a>
 
     </div>
 
@@ -323,7 +350,7 @@
 
   <script>
     const searchBox = document.getElementById("search");
-    const cards = document.querySelectorAll(".category-card");
+    const cards = document.querySelectorAll(".category-card-link");
     const noResults = document.getElementById("noResults");
 
     searchBox.addEventListener("input", function() {
